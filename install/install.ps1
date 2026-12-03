@@ -12,8 +12,8 @@ $menu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Arbora.lnk
 if (-not $SkipBuild) {
     Push-Location $root
     try {
-        npm install
-        if ($LASTEXITCODE -ne 0) { throw "npm install a échoué." }
+        npm ci
+        if ($LASTEXITCODE -ne 0) { throw "npm ci a échoué." }
         npm run build
         if ($LASTEXITCODE -ne 0) { throw "La compilation a échoué." }
     } finally {

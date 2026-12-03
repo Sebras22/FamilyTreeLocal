@@ -1,33 +1,81 @@
-# Arbora, la version locale
+# Arbora Local
 
-Arbora est une application de généalogie moderne pour créer, visualiser et transmettre un arbre familial. La version locale est une application **100 % hors ligne** qui s'ouvre dans Chrome : aucun compte, aucune télémétrie, aucune connexion à Internet. Vos arbres vivent sur votre ordinateur, dans le profil Chrome dédié à Arbora.
+Application de généalogie **100 % hors ligne**, sur votre ordinateur : pas de compte, pas de serveur distant, aucune télémétrie.
 
-Un arbre d'exemple peut être chargé au premier lancement, et la bibliothèque entière s'exporte et s'importe d'un clic pour la sauvegarder ou la déplacer.
+Deux façons de l'installer. Choisissez-en **une seule** : elles utilisent le même port (3100) mais ne partagent pas leurs données.
 
-## Installation
+| | Option A : Windows | Option B : Docker |
+|---|---|---|
+| Pour qui | un PC Windows | macOS, Linux ou Windows avec Docker |
+| À installer avant | Git, Node.js 22, Google Chrome | Git, Docker Desktop |
+| Ouverture | raccourci « Arbora » | adresse dans le navigateur |
 
-**Windows (script)** : `npm run install:app` compile l'application, l'installe dans `%LOCALAPPDATA%\Programs\Arbora` et ajoute un raccourci au menu Démarrer (`-Desktop` ajoute aussi le Bureau, `-SkipBuild` réutilise `dist`). Le raccourci démarre un petit serveur local sur `127.0.0.1:3100` et ouvre Arbora dans une fenêtre Chrome dédiée ; le serveur s'arrête à la fermeture de la fenêtre. Google Chrome est requis. `npm run uninstall:app` désinstalle en conservant les arbres (`-RemoveData` les supprime).
+## Option A : Windows
 
-**Docker** : `docker compose up -d --build`, puis ouvrir `http://127.0.0.1:3100`. Le port n'est exposé que sur la machine locale.
+1. Installez [Git](https://git-scm.com/downloads), [Node.js 22](https://nodejs.org) et [Google Chrome](https://www.google.com/chrome/).
+2. Dans un terminal :
 
-Dans les deux cas, les arbres sont enregistrés par le navigateur pour cette adresse : gardez le port 3100 et utilisez régulièrement l'export de la bibliothèque comme sauvegarde.
+   ```
+   git clone https://github.com/Sebras22/FamilyTreeLocal.git
+   cd FamilyTreeLocal
+   npm run install:app -- -Desktop
+   ```
 
-## Fonctionnalités
+3. Ouvrez **Arbora** depuis le Bureau ou le menu Démarrer.
 
-- **Un arbre qui se lit d'un coup d'œil** : les générations descendent depuis les ancêtres, une échelle des années accompagne l'arbre, et les cartes dévoilent plus d'informations à mesure qu'on zoome.
-- **Un arbre qui s'explore** : déplacement, zoom, vue centrée sur une personne, mini-carte, raccourcis clavier, vue en éventail des ascendants.
-- **Des familles réelles** : plusieurs unions, enfants adoptés, beaux-parents, familles recomposées, jumeaux, mort-nés, parrains, marraines et témoins.
-- **Des dates telles qu'on les connaît** : jour, mois ou seulement l'année, avec la mention « vers ».
-- **Un coup de main pour rester juste** : les incohérences (parent plus jeune que son enfant, naissance après un décès…) sont encadrées en rouge, sans jamais bloquer la saisie.
-- **Rien n'est perdu** : corbeille, historique des modifications, détection des doublons et fusion de deux fiches.
-- **Des fiches complètes** : profession, biographie, sources avec niveau de fiabilité, commentaires, lien de parenté entre deux personnes.
-- **Un tableau de bord** par arbre, un assistant de démarrage, la recherche de personnes.
-- **Import et export GEDCOM**, le format d'échange de la généalogie.
-- **Confortable partout** : thème clair ou sombre selon le navigateur, français et anglais, interface adaptée aux écrans de téléphone.
+Sans `-- -Desktop`, seul le raccourci du menu Démarrer est créé. L'application est copiée dans `%LOCALAPPDATA%\Programs\Arbora` et s'ouvre dans une fenêtre Chrome dédiée.
 
-## Technologies
+**Mettre à jour** : fermez Arbora, puis, dans le dossier du projet :
 
-React, TypeScript, Vite, Mantine, React Flow, Motion, servies par un petit serveur local (script Windows) ou par nginx (Docker).
+```
+git pull
+npm run install:app
+```
+
+**Désinstaller** : `npm run uninstall:app` conserve vos arbres. `npm run uninstall:app -- -RemoveData` les supprime **définitivement**.
+
+## Option B : Docker
+
+1. Installez [Git](https://git-scm.com/downloads) et [Docker Desktop](https://www.docker.com/products/docker-desktop/), puis lancez Docker Desktop.
+2. Dans un terminal :
+
+   ```
+   git clone https://github.com/Sebras22/FamilyTreeLocal.git
+   cd FamilyTreeLocal
+   docker compose up -d --build
+   ```
+
+3. Ouvrez <http://127.0.0.1:3100>. Utilisez toujours cette adresse exacte : avec `localhost`, vos arbres n'apparaîtraient pas.
+
+**Mettre à jour** : `git pull`, puis `docker compose up -d --build`.
+
+**Arrêter** : `docker compose down`.
+
+## Vos données
+
+Vos arbres sont enregistrés **par le navigateur**, sur votre ordinateur. Effacer les données de navigation de ce navigateur les supprime.
+
+- **Sauvegarder** : sur la page « Mes arbres », exportez régulièrement la bibliothèque (fichier `.arbora`).
+- **Restaurer ou changer d'ordinateur** : importez ce fichier.
+- **Transmettre un arbre** : exportez-le au format GEDCOM, lisible par les autres logiciels de généalogie.
+
+## En cas de problème
+
+| Problème | Solution |
+|---|---|
+| La page est vide ou affiche une autre application | Le port 3100 est déjà pris : arrêtez l'autre programme, ou l'autre option d'installation. |
+| « Google Chrome est introuvable » | Installez Chrome (option A uniquement). |
+
+## Développement
+
+```
+npm ci
+npm run dev
+npm test
+npm run lint
+```
+
+Le serveur de développement répond sur <http://localhost:5173>. Technologies : React, TypeScript, Vite, Mantine, React Flow, Motion.
 
 ## Licence
 

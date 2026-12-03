@@ -58,7 +58,7 @@ export function useTreeData(treeId: number | null): TreeData {
     setLinks(EMPTY_LINKS)
     reload()
     return () => {
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- compteur volontairement lu à la fermeture
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       generation.current++
     }
   }, [reload])

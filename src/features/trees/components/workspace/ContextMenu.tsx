@@ -32,7 +32,7 @@ export default function ContextMenu({ person, x, y, canEdit, onClose, onFocus, o
   }
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- empêche la fermeture du menu au clic interne
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <ul className="context-menu" style={{ left: Math.min(x, window.innerWidth - 220), top: Math.min(y, window.innerHeight - 260) }} onMouseDown={(e) => e.stopPropagation()}>
       <li className="context-title">{fullName(person)}</li>
       <li>
