@@ -1,13 +1,4 @@
-import { invoke } from '@tauri-apps/api/core'
 import type { Storage } from '@/interfaces/persistence/Storage'
-
-const tauriStorage: Storage = {
-  load: () => invoke<string | null>('read_library'),
-  save: (data) => invoke<void>('write_library', { data }),
-  backup: async (data) => {
-    await invoke<string>('backup_library', { data })
-  },
-}
 
 const DB_NAME = 'arbora'
 const STORE = 'kv'
@@ -72,12 +63,8 @@ const write = (key: string, value: string) =>
         }
       })
 
-const browserStorage: Storage = {
+export const getStorage = (): Storage => ({
   load: () => read(KEY),
   save: (data) => write(KEY, data),
   backup: (data) => write(KEY_BAK, data),
-}
-
-export const isTauri = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
-
-export const getStorage = (): Storage => (isTauri() ? tauriStorage : browserStorage)
+})

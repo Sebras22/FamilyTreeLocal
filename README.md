@@ -1,8 +1,16 @@
 # Arbora, la version locale
 
-Arbora est une application de généalogie moderne pour créer, visualiser et transmettre un arbre familial. La version locale est une application de bureau Windows **100 % hors ligne** : aucun compte, aucune télémétrie, aucune connexion à Internet. Vos arbres vivent sur votre ordinateur, dans un seul fichier `library.arbora` (avec une copie de la version précédente), écrit de façon sûre pour qu'une coupure de courant n'abîme rien.
+Arbora est une application de généalogie moderne pour créer, visualiser et transmettre un arbre familial. La version locale est une application **100 % hors ligne** qui s'ouvre dans Chrome : aucun compte, aucune télémétrie, aucune connexion à Internet. Vos arbres vivent sur votre ordinateur, dans le profil Chrome dédié à Arbora.
 
 Un arbre d'exemple peut être chargé au premier lancement, et la bibliothèque entière s'exporte et s'importe d'un clic pour la sauvegarder ou la déplacer.
+
+## Installation
+
+**Windows (script)** : `npm run install:app` compile l'application, l'installe dans `%LOCALAPPDATA%\Programs\Arbora` et ajoute un raccourci au menu Démarrer (`-Desktop` ajoute aussi le Bureau, `-SkipBuild` réutilise `dist`). Le raccourci démarre un petit serveur local sur `127.0.0.1:3100` et ouvre Arbora dans une fenêtre Chrome dédiée ; le serveur s'arrête à la fermeture de la fenêtre. Google Chrome est requis. `npm run uninstall:app` désinstalle en conservant les arbres (`-RemoveData` les supprime).
+
+**Docker** : `docker compose up -d --build`, puis ouvrir `http://127.0.0.1:3100`. Le port n'est exposé que sur la machine locale.
+
+Dans les deux cas, les arbres sont enregistrés par le navigateur pour cette adresse : gardez le port 3100 et utilisez régulièrement l'export de la bibliothèque comme sauvegarde.
 
 ## Fonctionnalités
 
@@ -19,7 +27,7 @@ Un arbre d'exemple peut être chargé au premier lancement, et la bibliothèque 
 
 ## Technologies
 
-React, TypeScript, Vite, Mantine, React Flow, Motion, emballées dans une application de bureau Tauri 2 (Rust).
+React, TypeScript, Vite, Mantine, React Flow, Motion, servies par un petit serveur local (script Windows) ou par nginx (Docker).
 
 ## Licence
 

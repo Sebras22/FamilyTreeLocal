@@ -1,8 +1,7 @@
-import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useSyncExternalStore } from 'react'
 import { markDirty, onStateChange, replaceState, state } from '@/shared/api/demo/store'
 import { ArboraError, mergeLibrary, parseLibrary, serializeLibrary } from './arbora'
-import { getStorage, isTauri } from './storage'
+import { getStorage } from './storage'
 import type { SaveStatus } from '@/interfaces/persistence/SaveStatus'
 import type { StartResult } from '@/interfaces/persistence/StartResult'
 
@@ -76,25 +75,6 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', flush)
 }
 
-let closeGuarded = false
-let forceClose = false
-
-async function guardWindowClose() {
-  if (closeGuarded || !isTauri()) return
-  closeGuarded = true
-  const window = getCurrentWindow()
-  await window.onCloseRequested(async (event) => {
-    if (forceClose || (!dirty && !timer && !running)) return
-    event.preventDefault()
-    await flushSave()
-    if (status === 'error') {
-      forceClose = true
-      return
-    }
-    await window.destroy()
-  })
-}
-
 export async function startLibrary(): Promise<StartResult> {
   let raw: string | null
   try {
@@ -111,7 +91,6 @@ export async function startLibrary(): Promise<StartResult> {
     }
   }
   enabled = true
-  void guardWindowClose().catch((e) => console.error('Protection de la fermeture indisponible', e))
   return { ok: true }
 }
 
@@ -124,7 +103,6 @@ export async function startEmpty(raw: string | null): Promise<void> {
     }
   }
   enabled = true
-  void guardWindowClose().catch((e) => console.error('Protection de la fermeture indisponible', e))
   markDirty()
 }
 

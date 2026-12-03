@@ -1,0 +1,9 @@
+name: arbora-local
+
+services:
+  arbora:
+    build: .
+    container_name: arbora-local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:80"
